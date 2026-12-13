@@ -5,6 +5,8 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const read = relativePath => fs.readFileSync(path.join(root, relativePath), 'utf8');
 const readme = read('README.md');
+assert.strictEqual(require('../scripts/sync-readme-commands').renderReadmeCommands(readme), readme,
+    'README must include every catalog command and alias in canonical order');
 
 const commandSources = [
     'js/SystemController.js',
